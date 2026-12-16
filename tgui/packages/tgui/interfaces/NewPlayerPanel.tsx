@@ -63,7 +63,7 @@ export const NewPlayerPanel = () => {
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      calculatedHeight = 420;
+      calculatedHeight = 430;
       break;
   }
 
@@ -89,7 +89,9 @@ export const NewPlayerPanel = () => {
               ) ? (
                 <PreGame />
               ) : null}
-              {ticker_state === TickerState.SettingUp ? <SettingUpGame /> : null}
+              {ticker_state === TickerState.SettingUp ? (
+                <SettingUpGame />
+              ) : null}
               {ticker_state === TickerState.Playing ? <ActiveGame /> : null}
               {ticker_state === TickerState.Finished ? <FinishedGame /> : null}
             </>
@@ -159,11 +161,7 @@ const WelcomeAnimation = () => {
   );
 };
 
-const NewPlayerButtons = ({
-  onShowPolls,
-}: {
-  onShowPolls: () => void;
-}) => {
+const NewPlayerButtons = ({ onShowPolls }: { onShowPolls: () => void }) => {
   const { act } = useBackend<Data>();
 
   return (

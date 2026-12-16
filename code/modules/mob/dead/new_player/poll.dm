@@ -4,6 +4,10 @@
 		.poll-shell { max-width: 720px; margin: 0 auto; padding: 24px; background: #faf5e8; border: 1px solid #c7b58b; border-radius: 8px; box-shadow: 0 5px 18px rgba(48, 34, 17, 0.18); }
 		.poll-heading { margin-bottom: 18px; padding-bottom: 14px; text-align: center; border-bottom: 1px solid #d5c6a4; }
 		.poll-kicker { color: #806334; font: bold 12px Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+		body { margin: 0; padding: 22px; background: #dfd3b8; color: #33291e; font: 16px Georgia, serif; }
+		.poll-shell { max-width: 720px; margin: 0 auto; padding: 24px; background: #f1e8d3; border: 1px solid #bca77b; border-radius: 8px; box-shadow: 0 5px 18px rgba(48, 34, 17, 0.18); }
+		.poll-heading { margin-bottom: 18px; padding-bottom: 14px; text-align: center; border-bottom: 1px solid #c8b68e; }
+		.poll-kicker { color: #75592f; font: bold 12px Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 		.poll-heading h1 { margin: 6px 0 0; font-size: 24px; }
 		.poll-subtitle { margin: 0 0 12px; color: #564832; text-align: center; }
 		.poll-meta { margin: 12px 0; color: #74664d; font: 13px Arial, sans-serif; text-align: center; }
@@ -13,16 +17,26 @@
 		.poll-option:hover { background: #f2ead8; }
 		.poll-option input\[type=radio], .poll-option input\[type=checkbox] { margin-right: 9px; accent-color: #76552d; }
 		.poll-option select, .poll-textarea { box-sizing: border-box; margin-top: 6px; padding: 8px; color: #382d20; background: #fffdf7; border: 1px solid #c7b58b; border-radius: 4px; font: 15px Georgia, serif; }
+		.poll-option { display: block; margin: 7px 0; padding: 10px 12px; background: #f4eddd; border: 1px solid #cbbb96; border-radius: 5px; }
+		.poll-option:hover { background: #e8dcc3; }
+		.poll-option input\[type=radio], .poll-option input\[type=checkbox] { margin-right: 9px; accent-color: #684824; }
+		.poll-option select, .poll-textarea { box-sizing: border-box; margin-top: 6px; padding: 8px; color: #33291e; background: #f4eddd; border: 1px solid #bca77b; border-radius: 4px; font: 15px Georgia, serif; }
 		.poll-option select { margin-left: 8px; }
 		.poll-textarea { width: 100%; resize: vertical; }
 		.poll-response { padding: 12px; background: #f2ead8; border: 1px solid #d9cba9; border-radius: 5px; white-space: pre-wrap; }
 		.poll-submit { display: block; margin: 18px auto 0; padding: 10px 24px; color: #fffaf0; background: #684b2d; border: 1px solid #50381f; border-radius: 5px; font: bold 15px Georgia, serif; cursor: pointer; }
 		.poll-submit:hover { background: #80603b; }
+		.poll-response { padding: 12px; background: #e8dcc3; border: 1px solid #cbbb96; border-radius: 5px; white-space: pre-wrap; }
+		.poll-submit { display: block; margin: 18px auto 0; padding: 10px 24px; color: #fffaf0; background: #5e4228; border: 1px solid #47301a; border-radius: 5px; font: bold 15px Georgia, serif; cursor: pointer; }
+		.poll-submit:hover { background: #73532f; }
 		.poll-list a { text-decoration: none; color: inherit; }
 		#sortable { list-style-type: none; margin: 0; padding: 0; }
 		#sortable li { min-height: 1.4em; margin: 7px 0; padding: 10px 12px; color: #382d20; background: #fffdf7; border: 1px solid #c7b58b; border-radius: 5px; cursor: move; }
 		#sortable .sortable-placeholder-highlight { min-height: 1.4em; background: #efe5ce; border: 1px dashed #a68a55; }
 		span.grippy { color: #947a4f; }
+		#sortable li { min-height: 1.4em; margin: 7px 0; padding: 10px 12px; color: #33291e; background: #f4eddd; border: 1px solid #bca77b; border-radius: 5px; cursor: move; }
+		#sortable .sortable-placeholder-highlight { min-height: 1.4em; background: #e5d8ba; border: 1px dashed #987b46; }
+		span.grippy { color: #80683f; }
 	"}
 
 /mob/dead/new_player/proc/poll_html_start()
@@ -304,6 +318,8 @@
 		#sortable { list-style-type: none; margin: 0; padding: 0; }
 		#sortable .sortable-placeholder-highlight { min-height: 1.4em; background: #efe5ce; border: 1px dashed #a68a55; }
 		span.grippy { width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-right: .5em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #947a4f; }
+		#sortable .sortable-placeholder-highlight { min-height: 1.4em; background: #e5d8ba; border: 1px dashed #987b46; }
+		span.grippy { width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-right: .5em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #80683f; }
 		span.grippy::after { content: '.. .. .. ..';}
 	</style>
 	<script>

@@ -44,15 +44,12 @@
 	*
 	*/
 /mob/dead/new_player/proc/handle_player_polling()
-	var/list/output = list("<div align='center'><B>Player polls</B><hr><table>")
 	var/list/output = list(poll_html_start(), "<header class='poll-heading'><div class='poll-kicker'>Community</div><h1>Player Polls</h1></header><div class='poll-list'>")
 	var/rs = REF(src)
 	for(var/p in GLOB.polls)
 		var/datum/poll_question/poll = p
 		if((poll.admin_only && !client.holder) || poll.future_poll)
 			continue
-		output += "<tr bgcolor='#e2e2e2'><td><a href='?src=[rs];viewpoll=[REF(poll)]'><b>[poll.question]</b></a></td></tr>"
-	output += "</table>"
 		output += "<a class='poll-option' href='?src=[rs];viewpoll=[REF(poll)]'><b>[poll.question]</b></a>"
 	output += "</div>"
 	output += poll_html_end()
@@ -98,39 +95,27 @@
 	if(query_option_get_voted.NextRow())
 		voted_option_id = text2num(query_option_get_voted.item[1])
 	qdel(query_option_get_voted)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
 	var/list/output = list(poll_html_start(), poll_html_heading(poll))
 	if(poll.subtitle)
-		output += "[poll.subtitle]<br>"
-	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
 		output += "<div class='poll-subtitle'>[poll.subtitle]</div>"
 	output += "<div class='poll-meta'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></div>"
 	if(poll.allow_revoting)
-		output += "<font size='2'>Revoting is enabled.</font>"
 		output += "<div class='poll-notice'>Revoting is enabled.</div>"
 	if(!voted_option_id || poll.allow_revoting)
 		output += {"<form action='?src=[REF(src)]' method='get'>
 		<input type='hidden' name='src' value='[REF(src)]'>
 		<input type='hidden' name='votepollref' value='[REF(poll)]'>
 		"}
-	output += "<table><tr><td>"
 	output += "<div class='poll-options'>"
 	for(var/o in poll.options)
 		var/datum/poll_option/option = o
-		output += "<label><input type='radio' name='voteoptionref' value='[REF(option)]'"
 		output += "<label class='poll-option'><input type='radio' name='voteoptionref' value='[REF(option)]'"
 		if(voted_option_id && !poll.allow_revoting)
 			output += " disabled"
 		if(voted_option_id == option.option_id)
-			output += " selected"
-		output += ">[option.text]</label><br>"
-	output += "</td></tr></table>"
-	if(!voted_option_id || poll.allow_revoting)
-		output += "<p><input type='submit' value='Vote'></form>"
 			output += " checked"
 		output += ">[option.text]</label>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x250")
 	if(!voted_option_id || poll.allow_revoting)
 		output += "<input class='poll-submit' type='submit' value='Vote'></form>"
 	output += poll_html_end()
@@ -154,31 +139,21 @@
 	if(query_text_get_replytext.NextRow())
 		reply_text = query_text_get_replytext.item[1]
 	qdel(query_text_get_replytext)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
 	var/list/output = list(poll_html_start(), poll_html_heading(poll))
 	if(poll.subtitle)
-		output += "[poll.subtitle]<br>"
-	output += "<font size='2'>Feedback gathering runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
 		output += "<div class='poll-subtitle'>[poll.subtitle]</div>"
 	output += "<div class='poll-meta'>Feedback gathering runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></div>"
 	if(poll.allow_revoting)
-		output += "<font size='2'>Revoting is enabled.</font>"
 		output += "<div class='poll-notice'>Revoting is enabled.</div>"
 	if(!reply_text || poll.allow_revoting)
 		output += {"<form action='?src=[REF(src)]' method='get'>
 		<input type='hidden' name='src' value='[REF(src)]'>
 		<input type='hidden' name='votepollref' value='[REF(poll)]'>
-		<font size='2'>Please provide feedback below. You can use any letters of the English alphabet, numbers and the symbols: . , ! ? : ; -</font><br>
-		<textarea name='replytext' cols='50' rows='14'>[reply_text]</textarea>
-		<p><input type='submit' value='Submit'></form>
 		<div class='poll-notice'>Please provide feedback below. You can use any letters of the English alphabet, numbers and the symbols: . , ! ? : ; -</div>
 		<textarea class='poll-textarea' name='replytext' cols='50' rows='14'>[reply_text]</textarea>
 		<input class='poll-submit' type='submit' value='Submit'></form>
 		"}
 	else
-		output += "[reply_text]"
-	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
 		output += "<div class='poll-response'>[reply_text]</div>"
 	output += poll_html_end()
 	src << browse(jointext(output, ""),"window=playerpoll;size=850x650")
@@ -201,15 +176,11 @@
 	while(query_rating_get_votes.NextRow())
 		voted_ratings += list("[query_rating_get_votes.item[1]]" = query_rating_get_votes.item[2])
 	qdel(query_rating_get_votes)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
 	var/list/output = list(poll_html_start(), poll_html_heading(poll))
 	if(poll.subtitle)
-		output += "[poll.subtitle]<br>"
-	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
 		output += "<div class='poll-subtitle'>[poll.subtitle]</div>"
 	output += "<div class='poll-meta'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></div>"
 	if(poll.allow_revoting)
-		output += "<font size='2'>Revoting is enabled.</font>"
 		output += "<div class='poll-notice'>Revoting is enabled.</div>"
 	if(!length(voted_ratings) || poll.allow_revoting)
 		output += {"<form action='?src=[REF(src)]' method='get'>
@@ -221,7 +192,6 @@
 		var/datum/poll_option/option = o
 		var/mid_val = round((option.max_val + option.min_val) / 2)
 		var/selected_rating = text2num(voted_ratings["[option.option_id]"])
-		output += "<label><br>[option.text]: <select name='[REF(option)]'"
 		output += "<label class='poll-option'>[option.text]: <select name='[REF(option)]'"
 		if(length(voted_ratings) && !poll.allow_revoting)
 			output += " disabled"
@@ -239,10 +209,7 @@
 				output += " ([option.desc_max])"
 			output += "</option>"
 		output += "</select></label>"
-	if(!length(voted_ratings) || poll.allow_revoting)
-		output += "<p><input type='submit' value='Submit'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
 	if(!length(voted_ratings) || poll.allow_revoting)
 		output += "<input class='poll-submit' type='submit' value='Submit'></form>"
 	output += poll_html_end()
@@ -266,39 +233,28 @@
 	while(query_multi_get_votes.NextRow())
 		voted_for += text2num(query_multi_get_votes.item[1])
 	qdel(query_multi_get_votes)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
 	var/list/output = list(poll_html_start(), poll_html_heading(poll))
 	if(poll.subtitle)
-		output += "[poll.subtitle]<br>"
-	output += "You can select up to [poll.options_allowed] options. If you select more, the first [poll.options_allowed] will be saved.<br><font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
 		output += "<div class='poll-subtitle'>[poll.subtitle]</div>"
 	output += "<div class='poll-notice'>You can select up to [poll.options_allowed] options. If you select more, the first [poll.options_allowed] will be saved.</div>"
 	output += "<div class='poll-meta'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></div>"
 	if(poll.allow_revoting)
-		output += "<font size='2'>Revoting is enabled.</font>"
 		output += "<div class='poll-notice'>Revoting is enabled.</div>"
 	if(!length(voted_for) || poll.allow_revoting)
 		output += {"<form action='?src=[REF(src)]' method='get'>
 		<input type='hidden' name='src' value='[REF(src)]'>
 		<input type='hidden' name='votepollref' value='[REF(poll)]'>
 		"}
-	output += "<table><tr><td>"
 	output += "<div class='poll-options'>"
 	for(var/o in poll.options)
 		var/datum/poll_option/option = o
-		output += "<label><input type='checkbox' name='[REF(option)]' value='[option.option_id]'"
 		output += "<label class='poll-option'><input type='checkbox' name='[REF(option)]' value='[option.option_id]'"
 		if(length(voted_for) && !poll.allow_revoting)
 			output += " disabled"
 		if(option.option_id in voted_for)
 			output += " checked"
-		output += ">[option.text]</label><br>"
-	output += "</td></tr></table>"
-	if(!length(voted_for) || poll.allow_revoting)
-		output += "<p><input type='submit' value='Vote'></form>"
 		output += ">[option.text]</label>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x300")
 	if(!length(voted_for) || poll.allow_revoting)
 		output += "<input class='poll-submit' type='submit' value='Vote'></form>"
 	output += poll_html_end()
@@ -344,11 +300,6 @@
 	<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
 	<script src="jquery.min.js"></script>
 	<script src="jquery-ui.custom-core-widgit-mouse-sortable-min.js"></script>
-	<style>
-		#sortable { list-style-type: none; margin: 0; padding: 2em; }
-		#sortable li { min-height: 1em; margin: 0px 1px 1px 1px; padding: 1px; border: 1px solid black; border-radius: 5px; background-color: white; cursor:move;}
-		#sortable .sortable-placeholder-highlight { min-height: 1em; margin: 0 2px 2px 2px; padding: 2px; border: 1px dotted blue; border-radius: 5px; background-color: GhostWhite; }
-		span.grippy { content: '....'; width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-top: -.7em; margin-right: .3em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #cccccc; text-shadow: 1px 0 1px black; }
 	<style>"}, poll_html_style_rules(), {"
 		#sortable { list-style-type: none; margin: 0; padding: 0; }
 		#sortable .sortable-placeholder-highlight { min-height: 1.4em; background: #efe5ce; border: 1px dashed #a68a55; }
@@ -373,17 +324,12 @@
 	</script>
 	</head>
 	<body>
-	<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>"})
 	<main class='poll-shell'>"})
 	output += poll_html_heading(poll)
 	if(poll.subtitle)
-		output += "[poll.subtitle]<br>"
-	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
 		output += "<div class='poll-subtitle'>[poll.subtitle]</div>"
 	output += "<div class='poll-meta'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></div>"
 	if(poll.allow_revoting)
-		output += "<font size='2'>Revoting is enabled.</font>"
-	output += "Please sort the options in the order of <b>most preferred</b> to <b>least preferred</b><br></div>"
 		output += "<div class='poll-notice'>Revoting is enabled.</div>"
 	output += "<div class='poll-meta'>Please sort from <b>most preferred</b> to <b>least preferred</b>.</div>"
 	if(!length(voted_for) || poll.allow_revoting)
@@ -392,17 +338,12 @@
 		<input type='hidden' name='votepollref' value='[REF(poll)]'>
 		<input type='hidden' name='IRVdata' id='IRVdata'>
 		"}
-	output += "<div id='ballot' class='center'><b><center>Most Preferred</center></b><ol id='sortable' class='rankings' style='padding:0px'>"
 	output += "<div id='ballot'><b>Most Preferred</b><ol id='sortable' class='rankings'>"
 	for(var/o in prepared_options)
 		var/datum/poll_option/option = o
 		output += "<li optionref='[REF(option)]' class='ranking'><span class='grippy'></span> [option.text]</li>\n"
-	output += "</ol><b><center>Least Preferred</center></b><br>"
 	output += "</ol><b>Least Preferred</b></div>"
 	if(!length(voted_for) || poll.allow_revoting)
-		output += "<p><input type='submit' value='Vote'></form>"
-	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
 		output += "<input class='poll-submit' type='submit' value='Vote'></form>"
 	output += poll_html_end()
 	src << browse(jointext(output, ""),"window=playerpoll;size=850x650")

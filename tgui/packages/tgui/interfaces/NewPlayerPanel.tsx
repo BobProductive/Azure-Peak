@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import {
@@ -25,6 +27,12 @@ type Data = {
   time_remaining: number;
   ready_count: number;
   ready_jobs: Job[];
+  polls: Poll[];
+};
+
+type Poll = {
+  ref: string;
+  question: string;
 };
 
 enum TickerState {
@@ -44,6 +52,7 @@ type Job = {
 export const NewPlayerPanel = () => {
   const { data } = useBackend<Data>();
   const { ticker_state } = data;
+  const [showPolls, setShowPolls] = useState(false);
 
   let calculatedHeight;
   switch (ticker_state) {
@@ -54,7 +63,7 @@ export const NewPlayerPanel = () => {
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      calculatedHeight = 400;
+      calculatedHeight = 420;
       break;
   }
 
@@ -70,16 +79,66 @@ export const NewPlayerPanel = () => {
           <Stack.Item>
             <WelcomeAnimation />
           </Stack.Item>
-          <NewPlayerButtons />
-          {[TickerState.Startup, TickerState.Pregame].includes(ticker_state) ? (
-            <PreGame />
-          ) : null}
-          {ticker_state === TickerState.SettingUp ? <SettingUpGame /> : null}
-          {ticker_state === TickerState.Playing ? <ActiveGame /> : null}
-          {ticker_state === TickerState.Finished ? <FinishedGame /> : null}
+          {showPolls ? (
+            <PollsPanel polls={data.polls} onBack={() => setShowPolls(false)} />
+          ) : (
+            <>
+              <NewPlayerButtons onShowPolls={() => setShowPolls(true)} />
+              {[TickerState.Startup, TickerState.Pregame].includes(
+                ticker_state,
+              ) ? (
+                <PreGame />
+              ) : null}
+              {ticker_state === TickerState.SettingUp ? <SettingUpGame /> : null}
+              {ticker_state === TickerState.Playing ? <ActiveGame /> : null}
+              {ticker_state === TickerState.Finished ? <FinishedGame /> : null}
+            </>
+          )}
         </Stack>
       </Window.Content>
     </Window>
+  );
+};
+
+const PollsPanel = ({
+  polls,
+  onBack,
+}: {
+  polls: Poll[];
+  onBack: () => void;
+}) => {
+  const { act } = useBackend<Data>();
+
+  return (
+    <>
+      <Stack.Item>
+        <Button onClick={onBack} fluid icon="arrow-left">
+          Back to Lobby
+        </Button>
+      </Stack.Item>
+      <Stack.Item grow>
+        <Section title="Active Polls" fill scrollable>
+          {polls.length ? (
+            <Stack vertical>
+              {polls.map((poll) => (
+                <Stack.Item key={poll.ref}>
+                  <Button
+                    onClick={() => act('view_poll', { poll: poll.ref })}
+                    fluid
+                    ellipsis
+                    icon="poll"
+                  >
+                    {poll.question}
+                  </Button>
+                </Stack.Item>
+              ))}
+            </Stack>
+          ) : (
+            <Box>No polls are available right now.</Box>
+          )}
+        </Section>
+      </Stack.Item>
+    </>
   );
 };
 
@@ -100,8 +159,12 @@ const WelcomeAnimation = () => {
   );
 };
 
-const NewPlayerButtons = () => {
-  const { act, data } = useBackend<Data>();
+const NewPlayerButtons = ({
+  onShowPolls,
+}: {
+  onShowPolls: () => void;
+}) => {
+  const { act } = useBackend<Data>();
 
   return (
     <>
@@ -121,7 +184,7 @@ const NewPlayerButtons = () => {
         </Button>
       </Stack.Item>
       <Stack.Item>
-        <Button onClick={() => act('show_polls')} fluid icon="poll">
+        <Button onClick={onShowPolls} fluid icon="poll">
           Polls
         </Button>
       </Stack.Item>

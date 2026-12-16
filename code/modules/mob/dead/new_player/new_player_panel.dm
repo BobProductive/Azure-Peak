@@ -25,6 +25,17 @@
 	data["ready_count"] = SSticker.totalPlayersReady
 	data["ready_jobs"] = SSlobbymenu.get_lobby_player_display()
 
+	var/list/polls = list()
+	for(var/p in GLOB.polls)
+		var/datum/poll_question/poll = p
+		if((poll.admin_only && !client.holder) || poll.future_poll)
+			continue
+		polls += list(list(
+			"ref" = REF(poll),
+			"question" = poll.question,
+		))
+	data["polls"] = polls
+
 	return data
 
 /mob/dead/new_player/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -33,8 +44,11 @@
 		return
 
 	switch(action)
-		if("show_polls")
-			handle_player_polling()
+		if("view_poll")
+			var/datum/poll_question/poll = locate(params["poll"]) in GLOB.polls
+			if(!poll || (poll.admin_only && !client.holder) || poll.future_poll)
+				return TRUE
+			poll_player(poll)
 			return TRUE
 		if("ready")
 			var/is_pregame = SSticker.current_state <= GAME_STATE_PREGAME

@@ -3,17 +3,17 @@
 ## administration, and the in game library.
 
 ## Should SQL be enabled? Uncomment to enable
-#SQL_ENABLED
+SQL_ENABLED
 
 ## Server the MySQL database can be found at.
 ## Examples: localhost, 200.135.5.43, www.mysqldb.com, etc.
 ADDRESS 127.0.0.1
 
 ## MySQL server port (default is 3306).
-PORT 3306
+PORT 1338
 
 ## Database for all SQL functions, not just feedback.
-FEEDBACK_DATABASE rtwn
+FEEDBACK_DATABASE azure_peak_poll_test
 
 ## Prefix to be added to the name of every table, older databases will require this be set to erro_
 ## Note, this does not change the table names in the database, you will have to do that yourself.
@@ -24,7 +24,7 @@ FEEDBACK_DATABASE rtwn
 FEEDBACK_TABLEPREFIX SS13_
 
 ## Username/Login used to access the database.
-FEEDBACK_LOGIN rtzone
+FEEDBACK_LOGIN D935BE312A01CD1062755D8C6BE12F28AA521DAA4CDDAE636FDFD35E4F85612F
 
 ## Password used to access the database.
 FEEDBACK_PASSWORD Wowamu5E
@@ -33,7 +33,7 @@ FEEDBACK_PASSWORD Wowamu5E
 ## Set to 0 for infinite
 ASYNC_QUERY_TIMEOUT 10
 
-## Time in seconds for blocking queries to execute before slow query timeout 
+## Time in seconds for blocking queries to execute before slow query timeout
 ## Set to 0 for infinite
 ## Must be less than or equal to ASYNC_QUERY_TIMEOUT
 BLOCKING_QUERY_TIMEOUT 5

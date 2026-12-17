@@ -77,7 +77,7 @@
 	if(!voted_option_id || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x250")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=500x250")
 
 /**
 	* Shows voting window for a text response type poll, listing its relevant details.
@@ -114,7 +114,7 @@
 	else
 		output += "[reply_text]"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
 
 /**
 	* Shows voting window for a rating type poll, listing its options and relevant details.
@@ -169,7 +169,7 @@
 	if(!length(voted_ratings) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Submit'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
 
 /**
 	* Shows voting window for a multiple choice type poll, listing its options and relevant details.
@@ -213,7 +213,7 @@
 	if(!length(voted_for) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x300")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=500x300")
 
 /**
 	* Shows voting window for an IRV type poll, listing its options and relevant details.
@@ -301,7 +301,7 @@
 	if(!length(voted_for) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpoll;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
 
 /**
 	* Runs some poll validation before a vote is processed.

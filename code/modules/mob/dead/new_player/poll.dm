@@ -1,17 +1,51 @@
-/proc/poll_window_stylesheet()
+/proc/poll_window_stylesheet(mob/user)
+	var/background_color = "#2a2118"
+	var/surface_color = "#332a1e"
+	var/option_color = "#3c3020"
+	var/border_color = "#6a5a40"
+	var/text_color = "#d4c090"
+	var/title_color = "#b5654a"
+	var/link_color = "#c8a050"
+	var/button_background = "#504028"
+	var/button_text = "#d4c090"
+	switch(user.client.prefs.parchment_skin)
+		if("parchment")
+			background_color = "#c2ad7c"
+			surface_color = "#ceba8c"
+			option_color = "#e6d2a5"
+			border_color = "#8a7444"
+			text_color = "#281a07"
+			title_color = "#58180d"
+			link_color = "#6e1414"
+			button_background = "#c8aa64"
+			button_text = "#3a2a14"
+		if("vellum")
+			background_color = "#f4e7c6"
+			surface_color = "#faf2dc"
+			option_color = "#fff8dc"
+			border_color = "#c7a86a"
+			text_color = "#281a07"
+			title_color = "#58180d"
+			link_color = "#6e1414"
+			button_background = "#e6d4a3"
+			button_text = "#281a07"
+
 	return {"<style>
-		body { background-color: #f1eee8; color: #292521; font-family: Arial, sans-serif; font-size: 13px; margin: 10px; }
-		.poll-window { background-color: #fffdf8; border: 1px solid #d3c8b7; border-radius: 6px; padding: 12px; }
-		.poll-title { color: #765329; font-size: 18px; }
+		body { background-color: [background_color]; color: [text_color]; font-family: Arial, sans-serif; font-size: 13px; margin: 10px; }
+		.poll-window { background-color: [surface_color]; border: 1px solid [border_color]; border-radius: 6px; color: [text_color]; padding: 12px; }
+		.poll-title { color: [title_color]; font-size: 18px; }
 		.poll-question { display: inline-block; margin: 7px 0; }
 		.poll-options { border-collapse: collapse; text-align: left; width: 100%; }
 		.poll-options td { padding: 4px; }
-		.poll-options tr:nth-child(odd) { background-color: #f3efe7; }
+		.poll-options tr:nth-child(odd) { background-color: [option_color]; }
 		.poll-window label { display: block; padding: 4px; text-align: left; }
-		.poll-window textarea, .poll-window select { border: 1px solid #c9bda9; border-radius: 3px; padding: 4px; }
-		.poll-window input\[type=submit] { background-color: #765329; border: 1px solid #60431f; border-radius: 4px; color: #ffffff; padding: 5px 14px; }
-		.poll-window a { color: #704b27; }
-		.poll-window hr { border: 0; border-top: 1px solid #d8cbb8; }
+		.poll-window textarea, .poll-window select { background-color: [surface_color]; border: 1px solid [border_color]; border-radius: 3px; color: [text_color]; padding: 4px; }
+		.poll-window input\[type=submit] { background-color: [button_background]; border: 1px solid [border_color]; border-radius: 4px; color: [button_text]; padding: 5px 14px; }
+		.poll-window a { color: [link_color]; }
+		.poll-window hr { border: 0; border-top: 1px solid [border_color]; }
+		.poll-window #sortable li { background-color: [surface_color]; border-color: [border_color]; color: [text_color]; }
+		.poll-window #sortable .sortable-placeholder-highlight { background-color: [option_color]; border-color: [border_color]; }
+		.poll-window span.grippy { color: [border_color]; }
 	</style>"}
 
 /**
@@ -19,7 +53,7 @@
 	*
 	*/
 /mob/dead/new_player/proc/handle_player_polling()
-	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player polls</b><hr><table class='poll-options'>")
+	var/list/output = list(poll_window_stylesheet(src), "<div class='poll-window' align='center'><b class='poll-title'>Player polls</b><hr><table class='poll-options'>")
 	var/rs = REF(src)
 	for(var/p in GLOB.polls)
 		var/datum/poll_question/poll = p
@@ -69,7 +103,7 @@
 	if(query_option_get_voted.NextRow())
 		voted_option_id = text2num(query_option_get_voted.item[1])
 	qdel(query_option_get_voted)
-	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(src), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -113,7 +147,7 @@
 	if(query_text_get_replytext.NextRow())
 		reply_text = query_text_get_replytext.item[1]
 	qdel(query_text_get_replytext)
-	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(src), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Feedback gathering runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -150,7 +184,7 @@
 	while(query_rating_get_votes.NextRow())
 		voted_ratings += list("[query_rating_get_votes.item[1]]" = query_rating_get_votes.item[2])
 	qdel(query_rating_get_votes)
-	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(src), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -205,7 +239,7 @@
 	while(query_multi_get_votes.NextRow())
 		voted_for += text2num(query_multi_get_votes.item[1])
 	qdel(query_multi_get_votes)
-	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(src), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "You can select up to [poll.options_allowed] options. If you select more, the first [poll.options_allowed] will be saved.<br><font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -278,7 +312,7 @@
 		span.grippy { content: '....'; width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-top: -.7em; margin-right: .3em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #b7aa97; text-shadow: 1px 0 1px #765329; }
 		span.grippy::after { content: '.. .. .. ..';}
 	</style>
-	[poll_window_stylesheet()]
+	[poll_window_stylesheet(src)]
 	<script>
 		$(function() {
 			$( "#sortable" ).sortable({
@@ -407,8 +441,8 @@
 		return
 	var/datum/DBQuery/query_vote_option = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("poll_vote")] (id, datetime, pollid, optionid, ckey, ip, adminrank)
-		VALUES (:vote_id, NOW(), :poll_id, :option_id, :ckey, INET_ATON(:ip), :admin_rank)
-		ON DUPLICATE KEY UPDATE datetime = NOW(), optionid = :option_id, ip = INET_ATON(:ip), adminrank = :admin_rank
+		VALUES (:vote_id, NOW(), :poll_id, :option_id, :ckey, COALESCE(INET_ATON(:ip), 0), :admin_rank)
+		ON DUPLICATE KEY UPDATE datetime = NOW(), optionid = :option_id, ip = COALESCE(INET_ATON(:ip), 0), adminrank = :admin_rank
 	"}, list(
 		"vote_id" = vote_id,
 		"poll_id" = sql_poll_id,
@@ -439,8 +473,8 @@
 		return
 	var/datum/DBQuery/query_vote_text = SSdbcore.NewQuery({"
 		INSERT INTO [format_table_name("poll_textreply")] (id, datetime, pollid, ckey, ip, replytext, adminrank)
-		VALUES (:vote_id, NOW(), :poll_id, :ckey, INET_ATON(:ip), :reply_text, :admin_rank)
-		ON DUPLICATE KEY UPDATE datetime = NOW(), ip = INET_ATON(:ip), replytext = :reply_text, adminrank = :admin_rank
+		VALUES (:vote_id, NOW(), :poll_id, :ckey, COALESCE(INET_ATON(:ip), 0), :reply_text, :admin_rank)
+		ON DUPLICATE KEY UPDATE datetime = NOW(), ip = COALESCE(INET_ATON(:ip), 0), replytext = :reply_text, adminrank = :admin_rank
 	"}, list(
 		"vote_id" = vote_id,
 		"poll_id" = sql_poll_id,
@@ -480,7 +514,7 @@
 
 	var/special_columns = list(
 		"datetime" = "NOW()",
-		"ip" = "INET_ATON(?)",
+		"ip" = "COALESCE(INET_ATON(?), 0)",
 	)
 
 	var/sql_votes = list()
@@ -515,7 +549,7 @@
 
 	var/special_columns = list(
 		"datetime" = "NOW()",
-		"ip" = "INET_ATON(?)",
+		"ip" = "COALESCE(INET_ATON(?), 0)",
 	)
 
 	var/sql_votes = list()
@@ -561,7 +595,7 @@
 
 	var/list/special_columns = list(
 		"datetime" = "NOW()",
-		"ip" = "INET_ATON(?)",
+		"ip" = "COALESCE(INET_ATON(?), 0)",
 	)
 
 	var/sql_votes = list()

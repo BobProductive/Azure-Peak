@@ -35,9 +35,10 @@
 		.poll-window { background-color: [surface_color]; border: 1px solid [border_color]; border-radius: 6px; color: [text_color]; padding: 12px; }
 		.poll-title { color: [title_color]; font-size: 18px; }
 		.poll-question { display: inline-block; margin: 7px 0; }
-		.poll-options { border-collapse: collapse; text-align: left; width: 100%; }
+		.poll-options { border-collapse: separate; border-spacing: 0 8px; text-align: left; width: 100%; }
 		.poll-options td { padding: 4px; }
 		.poll-options tr:nth-child(odd) { background-color: [option_color]; }
+		.poll-feedback-instructions { display: block; margin-bottom: 10px; }
 		.poll-window label { display: block; padding: 4px; text-align: left; }
 		.poll-window textarea, .poll-window select { background-color: [surface_color]; border: 1px solid [border_color]; border-radius: 3px; color: [text_color]; padding: 4px; }
 		.poll-window input\[type=submit] { background-color: [button_background]; border: 1px solid [border_color]; border-radius: 4px; color: [button_text]; padding: 5px 14px; }
@@ -61,7 +62,7 @@
 			continue
 		output += "<tr><td><a href='?src=[rs];viewpoll=[REF(poll)]'><b>[poll.question]</b></a></td></tr>"
 	output += "</table></div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x300")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Redirects a player to the correct poll window based on poll type.
@@ -127,7 +128,7 @@
 	if(!voted_option_id || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x250")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Shows voting window for a text response type poll, listing its relevant details.
@@ -157,14 +158,14 @@
 		output += {"<form action='?src=[REF(src)]' method='get'>
 		<input type='hidden' name='src' value='[REF(src)]'>
 		<input type='hidden' name='votepollref' value='[REF(poll)]'>
-		<font size='2'>Please provide feedback below. You can use any letters of the English alphabet, numbers and the symbols: . , ! ? : ; -</font><br>
+		<font class='poll-feedback-instructions' size='2'>Please provide feedback below. You can use any letters of the English alphabet, numbers and the symbols: . , ! ? : ; -</font>
 		<textarea name='replytext' cols='50' rows='14'>[reply_text]</textarea>
 		<p><input type='submit' value='Submit'></form>
 		"}
 	else
 		output += "[reply_text]"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Shows voting window for a rating type poll, listing its options and relevant details.
@@ -219,7 +220,7 @@
 	if(!length(voted_ratings) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Submit'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Shows voting window for a multiple choice type poll, listing its options and relevant details.
@@ -263,7 +264,7 @@
 	if(!length(voted_for) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x300")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Shows voting window for an IRV type poll, listing its options and relevant details.
@@ -352,7 +353,7 @@
 	if(!length(voted_for) || poll.allow_revoting)
 		output += "<p><input type='submit' value='Vote'></form>"
 	output += "</div>"
-	src << browse(jointext(output, ""),"window=playerpolllist;size=500x500")
+	src << browse(jointext(output, ""),"window=playerpolllist;size=850x650")
 
 /**
 	* Runs some poll validation before a vote is processed.

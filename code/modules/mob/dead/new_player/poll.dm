@@ -1,16 +1,32 @@
+/proc/poll_window_stylesheet()
+	return {"<style>
+		body { background-color: #f1eee8; color: #292521; font-family: Arial, sans-serif; font-size: 13px; margin: 10px; }
+		.poll-window { background-color: #fffdf8; border: 1px solid #d3c8b7; border-radius: 6px; padding: 12px; }
+		.poll-title { color: #765329; font-size: 18px; }
+		.poll-question { display: inline-block; margin: 7px 0; }
+		.poll-options { border-collapse: collapse; text-align: left; width: 100%; }
+		.poll-options td { padding: 4px; }
+		.poll-options tr:nth-child(odd) { background-color: #f3efe7; }
+		.poll-window label { display: block; padding: 4px; text-align: left; }
+		.poll-window textarea, .poll-window select { border: 1px solid #c9bda9; border-radius: 3px; padding: 4px; }
+		.poll-window input\[type=submit] { background-color: #765329; border: 1px solid #60431f; border-radius: 4px; color: #ffffff; padding: 5px 14px; }
+		.poll-window a { color: #704b27; }
+		.poll-window hr { border: 0; border-top: 1px solid #d8cbb8; }
+	</style>"}
+
 /**
 	* Shows a list of currently running polls a player can vote/has voted on
 	*
 	*/
 /mob/dead/new_player/proc/handle_player_polling()
-	var/list/output = list("<div align='center'><B>Player polls</B><hr><table>")
+	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player polls</b><hr><table class='poll-options'>")
 	var/rs = REF(src)
 	for(var/p in GLOB.polls)
 		var/datum/poll_question/poll = p
 		if((poll.admin_only && !client.holder) || poll.future_poll)
 			continue
-		output += "<tr bgcolor='#e2e2e2'><td><a href='?src=[rs];viewpoll=[REF(poll)]'><b>[poll.question]</b></a></td></tr>"
-	output += "</table>"
+		output += "<tr><td><a href='?src=[rs];viewpoll=[REF(poll)]'><b>[poll.question]</b></a></td></tr>"
+	output += "</table></div>"
 	src << browse(jointext(output, ""),"window=playerpolllist;size=500x300")
 
 /**
@@ -53,7 +69,7 @@
 	if(query_option_get_voted.NextRow())
 		voted_option_id = text2num(query_option_get_voted.item[1])
 	qdel(query_option_get_voted)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -97,7 +113,7 @@
 	if(query_text_get_replytext.NextRow())
 		reply_text = query_text_get_replytext.item[1]
 	qdel(query_text_get_replytext)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Feedback gathering runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -134,7 +150,7 @@
 	while(query_rating_get_votes.NextRow())
 		voted_ratings += list("[query_rating_get_votes.item[1]]" = query_rating_get_votes.item[2])
 	qdel(query_rating_get_votes)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -189,7 +205,7 @@
 	while(query_multi_get_votes.NextRow())
 		voted_for += text2num(query_multi_get_votes.item[1])
 	qdel(query_multi_get_votes)
-	var/list/output = list("<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>")
+	var/list/output = list(poll_window_stylesheet(), "<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>")
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "You can select up to [poll.options_allowed] options. If you select more, the first [poll.options_allowed] will be saved.<br><font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"
@@ -256,12 +272,13 @@
 	<script src="jquery.min.js"></script>
 	<script src="jquery-ui.custom-core-widgit-mouse-sortable-min.js"></script>
 	<style>
-		#sortable { list-style-type: none; margin: 0; padding: 2em; }
-		#sortable li { min-height: 1em; margin: 0px 1px 1px 1px; padding: 1px; border: 1px solid black; border-radius: 5px; background-color: white; cursor:move;}
-		#sortable .sortable-placeholder-highlight { min-height: 1em; margin: 0 2px 2px 2px; padding: 2px; border: 1px dotted blue; border-radius: 5px; background-color: GhostWhite; }
-		span.grippy { content: '....'; width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-top: -.7em; margin-right: .3em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #cccccc; text-shadow: 1px 0 1px black; }
+		#sortable { list-style-type: none; margin: 0; padding: 1em; }
+		#sortable li { min-height: 1em; margin: 0px 1px 5px 1px; padding: 8px; border: 1px solid #d3c8b7; border-radius: 5px; background-color: #fffdf8; cursor: move; }
+		#sortable .sortable-placeholder-highlight { min-height: 1em; margin: 0 2px 5px 2px; padding: 8px; border: 1px dotted #b69568; border-radius: 5px; background-color: #f3efe7; }
+		span.grippy { content: '....'; width: 10px; height: 20px; display: inline-block; overflow: hidden; line-height: 5px; padding: 3px 1px; cursor: move; vertical-align: middle; margin-top: -.7em; margin-right: .3em; font-size: 12px; font-family: sans-serif; letter-spacing: 2px; color: #b7aa97; text-shadow: 1px 0 1px #765329; }
 		span.grippy::after { content: '.. .. .. ..';}
 	</style>
+	[poll_window_stylesheet()]
 	<script>
 		$(function() {
 			$( "#sortable" ).sortable({
@@ -280,7 +297,7 @@
 	</script>
 	</head>
 	<body>
-	<div align='center'><B>Player poll</B><hr><b>Question: [poll.question]</b><br>"})
+	<div class='poll-window' align='center'><b class='poll-title'>Player poll</b><hr><b class='poll-question'>Question: [poll.question]</b><br>"})
 	if(poll.subtitle)
 		output += "[poll.subtitle]<br>"
 	output += "<font size='2'>Poll runs from <b>[poll.start_datetime]</b> until <b>[poll.end_datetime]</b></font><br>"

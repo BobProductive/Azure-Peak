@@ -4,14 +4,12 @@
 
 ## Should SQL be enabled? Uncomment to enable
 SQL_ENABLED
-
 ## Server the MySQL database can be found at.
 ## Examples: localhost, 200.135.5.43, www.mysqldb.com, etc.
 ADDRESS 127.0.0.1
 
 ## MySQL server port (default is 3306).
 PORT 1338
-
 ## Database for all SQL functions, not just feedback.
 FEEDBACK_DATABASE azure_peak_poll_test
 
@@ -24,10 +22,10 @@ FEEDBACK_DATABASE azure_peak_poll_test
 FEEDBACK_TABLEPREFIX SS13_
 
 ## Username/Login used to access the database.
-FEEDBACK_LOGIN D935BE312A01CD1062755D8C6BE12F28AA521DAA4CDDAE636FDFD35E4F85612F
+FEEDBACK_LOGIN azurepeakpoll
 
 ## Password used to access the database.
-FEEDBACK_PASSWORD Wowamu5E
+FEEDBACK_PASSWORD D935BE312A01CD1062755D8C6BE12F28AA521DAA4CDDAE636FDFD35E4F85612F
 
 ## Time in seconds for asynchronous queries to timeout
 ## Set to 0 for infinite
